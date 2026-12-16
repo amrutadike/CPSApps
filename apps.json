@@ -9,7 +9,7 @@
         {
           "name": "Events Calendar",
           "icon": "📅",
-          "url": "PASTE_CALENDAR_EXEC_LINK_HERE",
+          "url": "https://script.google.com/a/macros/cityprideschoolnigdi.org/s/AKfycbyteFbYzoQMSm7_k7STRxFh5KzVuaDvQ94RHrU6oounXgPqLzMd966z_Vxqhg8CsUQ42A/exec",
           "new": true,
           "image": "icons/calendar.png"
         }
