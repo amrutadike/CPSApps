@@ -11,7 +11,7 @@
           "icon": "📅",
           "url": "https://script.google.com/a/macros/cityprideschoolnigdi.org/s/AKfycbyteFbYzoQMSm7_k7STRxFh5KzVuaDvQ94RHrU6oounXgPqLzMd966z_Vxqhg8CsUQ42A/exec",
           "new": true,
-          "image": "icons/calendar.png"
+          "image": "calendar.png"
         }
       ]
     },
@@ -23,7 +23,7 @@
           "name": "Annual Day Entry",
           "icon": "🎟️",
           "url": "PASTE_ANNUAL_DAY_EXEC_LINK_HERE",
-          "image": "icons/annual-day.png"
+          "image": "annual-day.png"
         },
         {
           "name": "More apps",
