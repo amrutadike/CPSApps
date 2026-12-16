@@ -1,0 +1,36 @@
+{
+  "school": "City Pride School",
+  "tagline": "Staff apps",
+  "sections": [
+    {
+      "title": "Planning",
+      "color": "#1a73e8",
+      "apps": [
+        {
+          "name": "Events Calendar",
+          "icon": "📅",
+          "url": "PASTE_CALENDAR_EXEC_LINK_HERE",
+          "new": true,
+          "image": "icons/calendar.png"
+        }
+      ]
+    },
+    {
+      "title": "Events & Admin",
+      "color": "#188038",
+      "apps": [
+        {
+          "name": "Annual Day Entry",
+          "icon": "🎟️",
+          "url": "PASTE_ANNUAL_DAY_EXEC_LINK_HERE",
+          "image": "icons/annual-day.png"
+        },
+        {
+          "name": "More apps",
+          "icon": "✨",
+          "soon": true
+        }
+      ]
+    }
+  ]
+}

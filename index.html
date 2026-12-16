@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>City Pride School – Apps</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffffff">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:16px/1.4 "Segoe UI",Roboto,Arial,sans-serif;color:#1f2a44;background:#f2f4f7;padding-bottom:84px}
+header{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.08);display:flex;align-items:center;gap:12px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+#logo{width:52px;height:52px;border-radius:50%;border:2px solid #e3d2b8;object-fit:cover;background:#fff;display:flex;align-items:center;justify-content:center;font-size:28px}
+header b{display:block;font-size:18px;font-weight:700}
+header small{color:#6b7488;font-size:14px;letter-spacing:.3px}
+main{max-width:760px;margin:0 auto;padding:14px 12px}
+.sec{background:#fff;border-radius:14px;padding:18px 14px 8px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.sec h2{margin:0 0 14px 6px;font-size:24px;font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 4px}
+.app{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:inherit;padding:6px 2px 14px}
+.app .ic{width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;background:var(--bg);box-shadow:0 2px 6px rgba(0,0,0,.08);transition:transform .12s}
+a.app:active .ic{transform:scale(.93)}
+.app .ic img{width:46px;height:46px;object-fit:contain}
+.app span.n{margin-top:8px;font-size:15px;line-height:1.25}
+.app .new{position:absolute;top:0;left:50%;margin-left:14px;background:#26147a;color:#fff;font-size:11px;font-weight:700;padding:1px 8px;border-radius:10px}
+.app.off{opacity:.5}
+.app small{font-size:11px;color:#8a93a6;margin-top:2px}
+.msg{text-align:center;color:#6b7488;padding:40px 16px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;box-shadow:0 -1px 8px rgba(0,0,0,.1);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;padding:10px 4px 12px;font:inherit;font-size:14px;font-weight:600;color:#6b7488;cursor:pointer}
+nav button.on{color:#1a73e8}
+nav button i{display:block;font-style:normal;font-size:22px;line-height:1.1}
+#bar{display:none;max-width:760px;margin:0 auto;padding:12px 12px 0}
+#bar input{width:100%;font-size:17px;padding:12px 14px;border:1px solid #c7d4e8;border-radius:10px;background:#e8f1fd}
+#help{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:9}
+#help div{background:#fff;border-radius:16px 16px 0 0;max-width:560px;width:100%;padding:20px 20px 28px;max-height:80vh;overflow:auto}
+#help h3{margin:0 0 10px}
+#help p{margin:8px 0}
+#help button{margin-top:10px;font-size:16px;padding:10px 22px;border-radius:20px;border:1px solid #c7d4e8;background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <div id="logo">🏫</div>
+  <div><b id="school">City Pride School</b><small id="tag"></small></div>
+</header>
+<div id="bar"><input id="q" type="search" placeholder="Search apps…"></div>
+<main id="main"><div class="msg">Loading…</div></main>
+<nav>
+  <button id="nHome" class="on"><i>⊞</i>Home</button>
+  <button id="nSearch"><i>🔍</i>Search</button>
+  <button id="nHelp"><i>❔</i>Help</button>
+</nav>
+<div id="help"><div>
+  <h3>Add this to your phone</h3>
+  <p><b>Android (Chrome):</b> tap the ⋮ menu, then <b>Add to Home screen</b>.</p>
+  <p><b>iPhone (Safari):</b> tap the Share button, then <b>Add to Home Screen</b>.</p>
+  <p>Each app asks you to sign in with your <b>school Google account</b> the first time.</p>
+  <button id="hClose">Close</button>
+</div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tint = (hex, a) => { const n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; };
+let CFG = null;
+
+function render(q) {
+  q = (q || '').trim().toLowerCase();
+  const html = CFG.sections.map(sec => {
+    const apps = (sec.apps || []).filter(a => !q || a.name.toLowerCase().includes(q));
+    if (!apps.length) return '';
+    const col = sec.color || '#1a73e8';
+    return '<section class="sec"><h2>' + esc(sec.title) + '</h2><div class="grid">' + apps.map(a => {
+      const ready = !a.soon && a.url && a.url.indexOf('PASTE') < 0;
+      const inner = '<div class="ic" style="--bg:' + tint(col, .12) + '">' + (a.image ? '<img src="' + esc(a.image) + '" alt="">' : esc(a.icon || '📱')) + '</div>' +
+        (a.new ? '<em class="new" style="font-style:normal">New</em>' : '') +
+        '<span class="n">' + esc(a.name) + '</span>' + (ready ? '' : '<small>' + (a.soon ? 'Coming soon' : 'Link not set') + '</small>');
+      return ready ? '<a class="app" href="' + esc(a.url) + '">' + inner + '</a>' : '<div class="app off">' + inner + '</div>';
+    }).join('') + '</div></section>';
+  }).join('');
+  $('main').innerHTML = html || '<div class="msg">No apps match your search.</div>';
+}
+
+fetch('apps.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(c => {
+  CFG = c;
+  $('school').textContent = c.school || 'City Pride School';
+  $('tag').textContent = c.tagline || '';
+  render();
+}).catch(() => { $('main').innerHTML = '<div class="msg">Could not load the app list (apps.json). Check your internet connection.</div>'; });
+
+fetch('manifest.json').then(r => r.json()).then(m => {
+  const ic = m.icons && m.icons[0]; if (!ic) return;
+  const img = new Image(); img.id = 'logo'; img.alt = '';
+  img.onload = () => $('logo').replaceWith(img);
+  img.src = new URL(ic.src, location.href).href;
+}).catch(() => {});
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+$('nHome').onclick = () => { $('bar').style.display = 'none'; $('q').value = ''; $('nHome').className = 'on'; $('nSearch').className = ''; if (CFG) render(); window.scrollTo(0, 0); };
+$('nSearch').onclick = () => { $('bar').style.display = 'block'; $('nSearch').className = 'on'; $('nHome').className = ''; $('q').focus(); };
+$('q').oninput = () => CFG && render($('q').value);
+$('nHelp').onclick = () => $('help').style.display = 'flex';
+$('hClose').onclick = () => $('help').style.display = 'none';
+$('help').onclick = e => { if (e.target === $('help')) $('help').style.display = 'none'; };
+</script>
+</body>
+</html>
